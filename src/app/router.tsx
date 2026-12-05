@@ -1,5 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+  type RouteObject,
+} from 'react-router'
 import { Loader2 } from 'lucide-react'
 import { AppLayout } from '@/app/AppLayout'
 import { AdminRoute, LeagueMemberRoute, ProtectedRoute } from '@/app/guards'
@@ -103,7 +108,7 @@ function RouteFallback() {
  * behind the admin guard. React Router ranks static segments above dynamic
  * ones, so the static route still wins — pinned by router.test.tsx.
  */
-const router = createBrowserRouter([
+const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
   { path: '/forgot-password', element: <ForgotPasswordPage /> },
   {
@@ -151,7 +156,11 @@ const router = createBrowserRouter([
     ],
   },
   { path: '*', element: <NotFoundPage /> },
-])
+]
+
+const router = createBrowserRouter(routes, {
+  basename: import.meta.env.BASE_URL,
+})
 
 export function AppRouter() {
   return (
